@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "local.reinforce-where-you-fell-c",
+  "name": "阵亡处增援",
+  "version": "0.1.2",
+  "description": "队友呼叫增援后，尝试将本机玩家的落点校正到阵亡位置附近。",
+  "gameplay": false,
+  "code": {
+    "dll": "reinforce.dll",
+    "sdk": 20,
+    "prebuilt": true,
+    "game": "25480438"
+  }
+}

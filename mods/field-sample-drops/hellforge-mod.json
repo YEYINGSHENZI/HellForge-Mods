@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "local.field-sample-drops",
+  "name": "FieldSampleDrops",
+  "version": "1.3.0",
+  "description": "Host-managed squad kill counters and vanilla field sample pickups. Configure in MODS with Mod Option Menu or edit FieldSampleDrops-C.ini.",
+  "gameplay": false,
+  "coop": "per-player",
+  "code": {
+    "dll": "field_sample_drops.dll",
+    "sdk": 20,
+    "prebuilt": true,
+    "game": "25480438"
+  }
+}

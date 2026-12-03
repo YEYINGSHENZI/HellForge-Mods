@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "local.reinforcement-recharge-c",
+  "name": "持续增援回充 (C)",
+  "version": "0.1.1",
+  "description": "小队增援额度用尽后，沿用原版回充冷却，每次补 1，直到达到当前任务上限。",
+  "gameplay": true,
+  "coop": "shared",
+  "code": {
+    "dll": "recharge.dll",
+    "sdk": 20,
+    "prebuilt": true,
+    "game": "25480438"
+  },
+  "icon": "icon.png"
+}
