@@ -15,4 +15,6 @@ Standalone mods for HellForge on Windows x64, game build **25480438**.
 
 Import the ZIP in HellForge and enable the mod. For in-game settings, enable **Bingus Shared Loader** and **Mod Options Menu**, then open **Pause → MODS**. The updated menu labels follow the game’s Chinese or English text language. These updates register no F1–F12 shortcuts.
 
+With Mod Options Menu v1.2.1, close the pause menu and reopen MODS after changing the text language in OPTIONS. This refreshes the labels in the new language.
+
 Each mod directory contains source code and instructions. Check ZIP integrity with the [SHA-256 list](downloads/SHA256SUMS.txt).
