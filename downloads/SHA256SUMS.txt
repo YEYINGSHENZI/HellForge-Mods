@@ -2,3 +2,6 @@ eb4f34b9bc03ddc43c0b9a1feafd3dab8d0d250ab9066a5e9dedde28920cec40  auto-reload-0.
 fbee682574ac4ee7871187611ba39c6d9aa62d576c8547156e6c767da9943bb9  reinforce-where-you-fell-0.1.3.zip
 40bf4de010df9065191102aa7fd98aadd1142b07be2c87a18fdcb7cfa0231fa2  reinforcement-recharge-0.1.2.zip
 ca7fa18cc3278acfd634e8be3f589eaaaae16b410789fc189d4d2ed222d82dd2  field-sample-drops-1.3.1.zip
+ad9f419f5af489cf7419d8fb9e3a466804cabc4452ad7a303e522d5ed511b695  eagle-auto-rearm-1.1.5-hf05.4-client-only.zip
+115c3ec1565bc0dc91b8e0ceaadf9f79ad4d27519be8e3d0a9612bbb6133d40a  enemy-hp-hud-1.0.2.zip
+eec609c9ca51fc8d395680bc55ac7517961a268a86d037014e5387bb399b4390  more-stratagem-slots-0.2.1-grouped-client-only.4.zip

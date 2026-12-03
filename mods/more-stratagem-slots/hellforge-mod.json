@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "hariyomari.more-stratagem-slots",
+  "name": "战备分页（四槽分类版）",
+  "version": "0.2.1-grouped-client-only.4",
+  "description": "保留四个原版可编辑槽位和已保存的额外战备。任务内按防御、进攻、支援武器及其他补给分组，按 Q、E 或滚轮翻页。",
+  "url": "https://github.com/hariyomari/more-stratagem-slots",
+  "gameplay": false,
+  "code": {
+    "dll": "stratagem_slots.dll",
+    "sdk": 13,
+    "prebuilt": true,
+    "game": "25480438"
+  }
+}

@@ -1,0 +1,43 @@
+Enemy HP 1.1.2
+基础：用户提供的 Enemy HP 1.1.2/Addon/9ba626afa44a3aa3.patch_0。
+保留原脚本中的来源说明和署名；原包未提供明确再分发许可。
+本修改供当前用户本地测试，未发布到第三方网站。
+原始 README 保存在 ../Enemy HP 1.1.2/README.md；原始源码见 unpacked/enemy_hp/。
+
+HD2 HUD+ 0.1.13 by DDRK1NG
+https://www.nexusmods.com/helldivers2/mods/15298
+参考原生字体呈现、1920x1080 基准、米白/暖红配色、描边数字与细血条。
+其 README 允许在注明作者并链接 Nexus 页面后复用和修改。
+本包使用独立的 UI 实现，不打包 HUD+ 的 boot、核心脚本、贴图或材质资源。
+HUD+ 的完整解包内容仅保存在本地 unpacked/hud_plus/，不包含在发布 ZIP 中。
+
+etxp / HD2 G-60 Smart Targeting
+Enemy HP 原脚本注明：标记列表结构参考该开源 MIT 项目。
+该逻辑在此 UI 修改版中保持原样。
+
+HD2Runtime / SkyeShade（数据结构研究参考，不是运行时依赖）
+https://github.com/SkyeShade/HD2Runtime/tree/96ab2d258d867a5df4f22bb7b3321d84d28de21d
+ui4 参考 runtime/event_world.lua 和 scripts/research_event_combat.py 核对
+健康记录 +0x38 的伤害归属、+0x19C 的生命状态与本地 peer 读取布局。
+使用本项目独立实现的只读适配器和状态检测，不打包 HD2Runtime 的代码或资源。
+已知轮询/旧归属限制见 README.txt 与 research/DAMAGE_HUD_FEASIBILITY.txt。
+
+ui5 另参考上述研究脚本与 research/event-combat-F5FEE03DCFDB.json，
+核对 38 个实时部位血池位于健康记录 +0xF8，保持独立只读实现。
+ui5 不打包其名称/配置目录，不将研究中的部位映射当成已实测结果。
+
+ui6 部位元数据：同一固定版本的 scripts/research_enemy_authoring.py、
+research/enemy-authoring-F5FEE03DCFDB.json 提供 zone_name、health、
+causes_death_on_death 和 causes_downed_on_death 的布局依据。
+src/part_names.lua 收录其中 115 个原生名称哈希与英文名称（数据映射），
+不收录按 Wiki 推断的部位标签或怪物血量表。读取器与 UI 为本项目独立实现。
+
+CowboyBingus / Bingus Shared Loader and Mod Options Menu
+https://github.com/CowboyBingus/BingusSharedLoader
+https://github.com/CowboyBingus/ModOptionsMenu
+1.3.0 最低依赖 BSL v18；通过 Mod Options Menu API 1 注册独立的三个设置选项。
+菜单注册、APPLY 与存储测试使用固定提交 fd0160807b6cc75c2eeb74dbf9793a3c5d30deb6
+的原始 API/options/text 代码（0BSD）。HUD 单独安装包不包含 Loader 或菜单原生 UI。
+菜单选择器状态修复单独打包和安装，不包含在本 HUD ZIP 中。
+独立修复基于上述 Mod Options Menu 提交，保留原作者源码、共享运行时与翻译；
+其来源、修复 diff 和说明位于独立菜单包内，并非 CowboyBingus 官方新版本。

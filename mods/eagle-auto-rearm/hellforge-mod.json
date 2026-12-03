@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "local.eagle-auto-rearm",
+  "name": "飞鹰自动装填",
+  "version": "1.1.5-hf05.4-client-only",
+  "description": "按间隔补充本机玩家携带的飞鹰次数，兼容战备分页。全部用尽时交由原版重新装填。",
+  "gameplay": false,
+  "code": {
+    "dll": "eagle_auto_rearm.dll",
+    "sdk": 20,
+    "prebuilt": true,
+    "game": "25480438"
+  }
+}

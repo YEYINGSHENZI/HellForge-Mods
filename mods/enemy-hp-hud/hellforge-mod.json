@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "local.enemy-hp-hud-cpp",
+  "name": "敌人血条",
+  "version": "1.0.2",
+  "description": "显示本机伤害及手动标记目标的总血量与部位血量。按 F7 打开设置。",
+  "gameplay": false,
+  "code": {
+    "dll": "enemy_hp.dll",
+    "sdk": 20,
+    "prebuilt": true,
+    "game": "25480438"
+  }
+}
