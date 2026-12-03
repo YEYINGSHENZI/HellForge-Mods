@@ -21,6 +21,27 @@ local bridge
 local provider
 local rows = {}
 local row = ffi.new('FsdMenuOption[1]')
+local chinese_labels = {
+    enabled = '启用样本掉落',
+    drop_radius_m = '最远击杀距离（米）',
+    tier_1_enabled = '启用普通样本',
+    threshold_1 = '普通样本所需击杀数',
+    tier_2_enabled = '启用稀有样本',
+    threshold_2 = '稀有样本所需击杀数',
+    tier_3_enabled = '启用超级样本',
+    threshold_3 = '超级样本所需击杀数',
+    scale_by_player_count = '按小队人数调整阈值',
+    player_scale_factor = '每增加一名队友的阈值增幅',
+    show_ui = '显示样本进度 HUD',
+}
+
+local function localized(english, chinese)
+    return function()
+        local registry = rawget(_G, 'BingusTranslations')
+        local language = type(registry) == 'table' and (registry.override or registry.game_language or registry.steam_language)
+        return type(language) == 'string' and language:sub(1, 2) == 'zh' and (chinese or english) or english
+    end
+end
 
 local function find_bridge()
     local module = ffi.C.GetModuleHandleA('field_sample_drops.dll')
@@ -71,8 +92,8 @@ local function sync()
             if not state.registered then
                 local spec = {
                     type = slider and 'slider' or 'toggle',
-                    label = ffi.string(option.label),
-                    mod = ffi.string(native.name),
+                    label = localized(ffi.string(option.label), chinese_labels[id:match('%.([^%.]+)$')]),
+                    mod = localized(ffi.string(native.name), '样本掉落'),
                     mod_id = ffi.string(native.mod_id),
                 }
                 if slider then

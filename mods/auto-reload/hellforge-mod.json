@@ -2,8 +2,8 @@
   "format": 1,
   "id": "local.auto-reload-c",
   "name": "自动换弹",
-  "version": "0.1.4",
-  "description": "使用原版输入自动换弹。站桩换弹时锁定步行，按 F9 可设置换弹时禁止开火。",
+  "version": "0.1.5",
+  "description": "自动换弹。站桩换弹时锁定步行。可在 MODS 设置换弹时禁止开火。",
   "gameplay": false,
   "code": {
     "dll": "auto_reload.dll",

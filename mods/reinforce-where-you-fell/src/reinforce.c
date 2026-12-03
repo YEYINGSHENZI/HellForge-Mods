@@ -19,6 +19,20 @@ typedef struct Reinforcement {
 static Reinforcement tracking;
 static HfFn_UnitFromHandle unit_from_handle;
 static HfFn_UnitNodeWorldPosition world_position;
+static volatile LONG enabled_setting = 1;
+
+HF_MOD_EXPORT int hellforge_menu_get_v1(unsigned index)
+{
+    return index == 0 ? InterlockedCompareExchange(&enabled_setting, 0, 0) != 0 : -1;
+}
+
+HF_MOD_EXPORT int hellforge_menu_set_v1(unsigned index, int value)
+{
+    if (index != 0 || (value != 0 && value != 1))
+        return 0;
+    InterlockedExchange(&enabled_setting, value);
+    return 1;
+}
 
 static bool finite_xy(const float xy[2])
 {
@@ -106,7 +120,7 @@ static void tick(HfMod *mod, float dt, void *user)
     if (!tracking.enabled || tracking.fault)
         return;
     const HfApi *hf = HF_API(mod);
-    if (hf->game_state(mod) != HF_STATE_MISSION) {
+    if (!hellforge_menu_get_v1(0) || hf->game_state(mod) != HF_STATE_MISSION) {
         reset_position();
         tracking.manager = 0;
         return;

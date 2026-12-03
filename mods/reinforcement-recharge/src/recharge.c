@@ -1,5 +1,6 @@
 #include <stdbool.h>
 #include <string.h>
+#include <windows.h>
 #include "hellforge_mod.h"
 #include "hellforge_functions.h"
 #include "hellforge_globals.h"
@@ -46,6 +47,7 @@ typedef struct Budget {
 typedef struct Recharge {
     uintptr_t mission;
     uint32_t network;
+    uint64_t deadline;
 } Recharge;
 
 static HfMod *mod;
@@ -59,6 +61,20 @@ static HfFn_IsBoosterActive booster_active;
 static HfFn_QueueFieldWrite queue_field_write;
 static Recharge active;
 static bool faulted;
+static volatile LONG enabled_setting = 1;
+
+HF_MOD_EXPORT int hellforge_menu_get_v1(unsigned index)
+{
+    return index == 0 ? InterlockedCompareExchange(&enabled_setting, 0, 0) != 0 : -1;
+}
+
+HF_MOD_EXPORT int hellforge_menu_set_v1(unsigned index, int value)
+{
+    if (index != 0 || (value != 0 && value != 1))
+        return 0;
+    InterlockedExchange(&enabled_setting, value);
+    return 1;
+}
 
 static bool read_value(uintptr_t address, void *value, size_t size)
 {
@@ -194,7 +210,7 @@ static void process_recharge(void *mode, const Budget *before, const Budget *aft
     if (!active.mission)
         hf->log(mod, "Reinforcement recharge continuing: %u / %u; next in %.2f s",
                 remaining, limit, (double)seconds);
-    active = (Recharge){after->mission, after->network};
+    active = (Recharge){after->mission, after->network, deadline};
     // This recipient is the value used by the game's own cooldown broadcast.
     send_cooldown(UINT64_MAX - 1, seconds);
 }
@@ -202,10 +218,24 @@ static void process_recharge(void *mode, const Budget *before, const Budget *aft
 static void update_budget(void *mode)
 {
     Budget before, after;
-    bool tracking = !faulted && sample_budget(mode, &before);
+    bool tracking = !faulted && (hellforge_menu_get_v1(0) || active.mission) && sample_budget(mode, &before);
     original_update(mode);
     if (!tracking || !sample_budget(mode, &after) || before.mission != after.mission ||
         before.network != after.network || after.now < before.now) {
+        stop_cycle();
+        return;
+    }
+    if (!hellforge_menu_get_v1(0)) {
+        /* Clear only the mod's live timer. At zero tickets the game owns the next refill. */
+        if (active.mission == after.mission && active.network == after.network &&
+            active.deadline == after.deadline && after.deadline != 0 && after.fraction > 0.0f) {
+            const uint64_t cleared = 0;
+            if (HF_API(mod)->write((uintptr_t)mode + MODE_DEADLINE, &cleared, sizeof cleared) != 0) {
+                fail_cycle("the mod's pending cooldown could not be cleared");
+                return;
+            }
+            send_cooldown(UINT64_MAX - 1, 0.0f);
+        }
         stop_cycle();
         return;
     }

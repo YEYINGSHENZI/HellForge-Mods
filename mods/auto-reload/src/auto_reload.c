@@ -66,7 +66,7 @@ static wchar_t settings_path[MAX_PATH];
 static WORD reload_scancode = 0x13;
 static int reload_key = 'R';
 static ULONGLONG release_at;
-static volatile LONG key_is_down, block_fire_setting = 1, settings_open;
+static volatile LONG key_is_down, auto_reload_setting = 1, block_fire_setting = 1;
 
 static bool setting_on(volatile LONG *flag)
 {
@@ -82,6 +82,8 @@ static void load_settings(void)
         return;
     }
     memcpy(settings_path + length, suffix, sizeof suffix);
+    InterlockedExchange(&auto_reload_setting,
+        GetPrivateProfileIntW(L"AutoReload", L"Enabled", 1, settings_path) != 0);
     InterlockedExchange(&block_fire_setting,
         GetPrivateProfileIntW(L"AutoReload", L"BlockFireDuringReload", 1, settings_path) != 0);
     UINT scancode = GetPrivateProfileIntW(L"AutoReload", L"ReloadScanCode", 0x13, settings_path);
@@ -89,36 +91,23 @@ static void load_settings(void)
         reload_scancode = (WORD)scancode;
 }
 
-static void settings_opened(void *user, int open)
+HF_MOD_EXPORT int hellforge_menu_get_v1(unsigned index)
 {
-    InterlockedExchange(&settings_open, open != 0);
+    switch (index) {
+    case 0: return setting_on(&auto_reload_setting);
+    case 1: return setting_on(&block_fire_setting);
+    default: return -1;
+    }
 }
 
-static int draw_settings(void *user, const HfDraw *draw, const HfInput *input, float dt)
+HF_MOD_EXPORT int hellforge_menu_set_v1(unsigned index, int value)
 {
-    if (input->closing)
+    if (index > 1 || (value != 0 && value != 1))
         return 0;
-    const HfMod *owner = user;
-    const float x = draw->width * 0.5f - 220.0f;
-    const float y = 430.0f;
-    const HfColour text = HF_RGBA(246, 246, 242, 255);
-    const HfColour yellow = HF_RGBA(249, 222, 100, 255);
-    bool selected = setting_on(&block_fire_setting);
-    bool hover = input->x >= x + 16 && input->x <= x + 424 && input->y >= y + 62 && input->y <= y + 111;
-    if (block_action && hover && (input->released & HF_MOUSE_LEFT)) {
-        selected = !selected;
-        InterlockedExchange(&block_fire_setting, selected);
-        if (settings_path[0] && !WritePrivateProfileStringW(L"AutoReload", L"BlockFireDuringReload",
-                                                             selected ? L"1" : L"0", settings_path))
-            HF_API(owner)->log((HfMod *)owner, "Could not save the Auto Reload setting.");
-    }
-    draw->rect(x, y, x + 440, y + 130, HF_RGBA(18, 20, 22, 247), HF_RGBA(125, 127, 128, 255), 1);
-    draw->text(x + 20, y + 31, "自动换弹", 29, HF_FACE_TITLE, HF_ALIGN_LEFT, text);
-    draw->rect(x + 16, y + 62, x + 424, y + 111, hover ? HF_RGBA(50, 53, 55, 255) : HF_RGBA(31, 34, 36, 255),
-               HF_RGBA(90, 93, 95, 255), 1);
-    draw->text(x + 29, y + 86, "换弹时禁止开火", 23, HF_FACE_BODY, HF_ALIGN_LEFT, text);
-    draw->text(x + 409, y + 86, block_action ? (selected ? "开启" : "关闭") : "不可用", 21, HF_FACE_TITLE,
-               HF_ALIGN_RIGHT, block_action && selected ? yellow : HF_RGBA(160, 165, 168, 255));
+    volatile LONG *setting = index == 0 ? &auto_reload_setting : &block_fire_setting;
+    if (InterlockedExchange(setting, value) != value && settings_path[0])
+        WritePrivateProfileStringW(L"AutoReload", index == 0 ? L"Enabled" : L"BlockFireDuringReload",
+                                   value ? L"1" : L"0", settings_path);
     return 1;
 }
 
@@ -384,7 +373,7 @@ static void tick(HfMod *mod, float dt, void *user)
         release_reload_key();
 
     Entity avatar, weapon;
-    if (setting_on(&settings_open) || HF_API(mod)->game_state(mod) != HF_STATE_MISSION || !game_window_focused() ||
+    if (!setting_on(&auto_reload_setting) || HF_API(mod)->game_state(mod) != HF_STATE_MISSION || !game_window_focused() ||
         !get_local_avatar(mod, &avatar) || !get_held_weapon(mod, &avatar, &weapon)) {
         release_reload_key();
         reload.avatar = 0;
@@ -494,14 +483,9 @@ static void game_loaded(HfMod *mod, HfEvent event, void *user)
         return;
     }
 
-    const HfScreen screen = {
-        .size = sizeof(HfScreen), .name = "自动换弹设置", .key = VK_F9, .flags = HF_SCREEN_MODAL,
-        .user = mod, .draw = draw_settings, .opened = settings_opened
-    };
-    int screen_id = hf->add_screen(mod, &screen);
-    hf->log(mod, "Auto Reload ready: reload scan code %u, fire block %s, stationary movement lock %s, settings screen %s.",
+    hf->log(mod, "Auto Reload ready: reload scan code %u, fire block %s, stationary movement lock %s.",
             (unsigned)reload_scancode, fire_input_verified ? "available" : "unavailable",
-            move_input_verified ? "available" : "unavailable", screen_id ? "F9" : "unavailable");
+            move_input_verified ? "available" : "unavailable");
     reload.enabled = true;
 }
 
