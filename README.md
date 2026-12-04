@@ -13,6 +13,7 @@
 | [飞鹰自动装填](mods/eagle-auto-rearm/) | 1.1.5-hf05.4-client-only | CLIENT ONLY | [ZIP](downloads/eagle-auto-rearm-1.1.5-hf05.4-client-only.zip) |
 | [敌人血条](mods/enemy-hp-hud/) | 1.0.2 | CLIENT ONLY | [ZIP](downloads/enemy-hp-hud-1.0.2.zip) |
 | [战备分页（四槽分类版）](mods/more-stratagem-slots/) | 0.2.1-grouped-client-only.4 | CLIENT ONLY | [ZIP](downloads/more-stratagem-slots-0.2.1-grouped-client-only.4.zip) |
+| 防御战备状态 | 1.2.0 | CLIENT ONLY | [ZIP](downloads/deployable-status-1.2.0.zip) |
 
 ## 安装与设置
 
@@ -20,4 +21,4 @@
 
 使用 Mod Options Menu v1.2.1 时，如果在 OPTIONS 里切换文字语言，请退出暂停菜单再打开 MODS，让标签按新语言刷新。
 
-各 Mod 的目录内有源码和使用说明。[SHA-256 清单](downloads/SHA256SUMS.txt)可用于核对安装包。
+源码可在 Mod 目录或安装 ZIP 中查看。[SHA-256 清单](downloads/SHA256SUMS.txt)可用于核对安装包。

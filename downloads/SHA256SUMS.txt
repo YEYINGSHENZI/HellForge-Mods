@@ -5,3 +5,4 @@ ca7fa18cc3278acfd634e8be3f589eaaaae16b410789fc189d4d2ed222d82dd2  field-sample-d
 ad9f419f5af489cf7419d8fb9e3a466804cabc4452ad7a303e522d5ed511b695  eagle-auto-rearm-1.1.5-hf05.4-client-only.zip
 115c3ec1565bc0dc91b8e0ceaadf9f79ad4d27519be8e3d0a9612bbb6133d40a  enemy-hp-hud-1.0.2.zip
 eec609c9ca51fc8d395680bc55ac7517961a268a86d037014e5387bb399b4390  more-stratagem-slots-0.2.1-grouped-client-only.4.zip
+53c9fe155b861224f87fb761fe26c32a5f918b6ba06609dacd05bf3715652bf6  deployable-status-1.2.0.zip

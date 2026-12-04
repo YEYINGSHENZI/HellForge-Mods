@@ -13,6 +13,7 @@ Standalone mods for HellForge on Windows x64, game build **25480438**.
 | [Eagle Auto Rearm](mods/eagle-auto-rearm/README.en.md) | 1.1.5-hf05.4-client-only | CLIENT ONLY | [ZIP](downloads/eagle-auto-rearm-1.1.5-hf05.4-client-only.zip) |
 | [Enemy HP HUD](mods/enemy-hp-hud/README.en.md) | 1.0.2 | CLIENT ONLY | [ZIP](downloads/enemy-hp-hud-1.0.2.zip) |
 | [More Stratagem Slots (Four-Slot Layout)](mods/more-stratagem-slots/README.en.md) | 0.2.1-grouped-client-only.4 | CLIENT ONLY | [ZIP](downloads/more-stratagem-slots-0.2.1-grouped-client-only.4.zip) |
+| Deployable Status | 1.2.0 | CLIENT ONLY | [ZIP](downloads/deployable-status-1.2.0.zip) |
 
 ## Installation and settings
 
@@ -20,4 +21,4 @@ Import the ZIP in HellForge and enable the mod. For in-game settings, enable **B
 
 With Mod Options Menu v1.2.1, close the pause menu and reopen MODS after changing the text language in OPTIONS. This refreshes the labels in the new language.
 
-Each mod directory contains source code and instructions. Check ZIP integrity with the [SHA-256 list](downloads/SHA256SUMS.txt).
+Source code is available in the mod directories or installation ZIPs. Check ZIP integrity with the [SHA-256 list](downloads/SHA256SUMS.txt).
